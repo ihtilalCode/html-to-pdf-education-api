@@ -1,0 +1,6 @@
+@HtmlToPdfApiEducation_HostAddress = http://localhost:5094
+
+GET {{HtmlToPdfApiEducation_HostAddress}}
+Accept: application/json
+
+###

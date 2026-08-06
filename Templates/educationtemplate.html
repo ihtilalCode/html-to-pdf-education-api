@@ -1,0 +1,349 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: #222;
+            font-size: 12px;
+            line-height: 1.6;
+            margin: 0;
+            padding: 30px 10px;
+        }
+
+        /* ---- Üst Bilgi Bandı ---- */
+        .report-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 3px solid #1a3c6e;
+            padding-bottom: 16px;
+            margin-bottom: 24px;
+        }
+
+            .report-header .company-block {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+            }
+
+            .report-header img.logo {
+                max-width: 90px;
+                max-height: 90px;
+            }
+
+            .report-header .company-name {
+                font-size: 16px;
+                font-weight: 700;
+                color: #1a3c6e;
+            }
+
+            .report-header .company-meta {
+                font-size: 10px;
+                color: #777;
+                margin-top: 4px;
+            }
+
+            .report-header .report-meta {
+                text-align: right;
+                font-size: 11px;
+                color: #555;
+            }
+
+                .report-header .report-meta .title {
+                    font-size: 15px;
+                    font-weight: 700;
+                    color: #1a3c6e;
+                    margin-bottom: 6px;
+                }
+
+        /* ---- Bölüm başlıkları ---- */
+        h2.section-title {
+            font-size: 13px;
+            color: #fff;
+            background: #1a3c6e;
+            padding: 6px 12px;
+            margin: 22px 0 10px 0;
+            border-radius: 3px;
+            letter-spacing: 0.3px;
+        }
+
+        /* ---- Bilgi tablosu (key-value) ---- */
+        table.kv {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+            table.kv td {
+                padding: 6px 10px;
+                border-bottom: 1px solid #eee;
+                vertical-align: top;
+            }
+
+                table.kv td.label {
+                    width: 34%;
+                    color: #666;
+                    font-weight: 600;
+                }
+
+                table.kv td.value {
+                    color: #222;
+                }
+
+        /* ---- İki kolonlu blok (eğitimi veren / satın alan) ---- */
+        .two-col {
+            display: flex;
+            gap: 20px;
+            margin-top: 6px;
+        }
+
+            .two-col .col {
+                flex: 1;
+            }
+
+        .info-box {
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 12px 14px;
+        }
+
+            .info-box .box-title {
+                font-size: 11px;
+                font-weight: 700;
+                color: #1a3c6e;
+                margin-bottom: 8px;
+                text-transform: uppercase;
+                letter-spacing: 0.4px;
+            }
+
+            .info-box p {
+                margin: 3px 0;
+                color: #333;
+            }
+
+        /* ---- Müfredat / içerik listesi ---- */
+        .topic-list {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+            .topic-list li {
+                padding: 8px 0 8px 26px;
+                border-bottom: 1px dotted #ddd;
+                position: relative;
+            }
+
+                .topic-list li .idx {
+                    position: absolute;
+                    left: 0;
+                    top: 8px;
+                    width: 18px;
+                    height: 18px;
+                    background: #1a3c6e;
+                    color: #fff;
+                    font-size: 10px;
+                    text-align: center;
+                    line-height: 18px;
+                    border-radius: 50%;
+                }
+
+                .topic-list li .topic-title {
+                    font-weight: 600;
+                    color: #222;
+                }
+
+                .topic-list li .topic-desc {
+                    color: #666;
+                    font-size: 11px;
+                    margin-top: 2px;
+                }
+
+        /* ---- Ücret tablosu ---- */
+        table.pricing {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+        }
+
+            table.pricing th {
+                background: #f0f4fa;
+                color: #1a3c6e;
+                text-align: left;
+                padding: 8px 10px;
+                font-size: 11px;
+                border-bottom: 2px solid #1a3c6e;
+            }
+
+            table.pricing td {
+                padding: 8px 10px;
+                border-bottom: 1px solid #eee;
+                font-size: 11px;
+            }
+
+            table.pricing tr.total td {
+                font-weight: 700;
+                color: #1a3c6e;
+                font-size: 13px;
+                border-top: 2px solid #1a3c6e;
+                border-bottom: none;
+            }
+
+            table.pricing td.num {
+                text-align: right;
+            }
+
+        /* ---- İmza alanı ---- */
+    .signature-area {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px; /* reduced to avoid pushing content to next page */
+            page-break-inside: avoid; /* keep signature block together on the same page */
+        }
+
+            .signature-area .sig-box {
+                width: 45%;
+                text-align: center;
+            }
+
+            .signature-area .sig-line {
+                border-top: 1px solid #999;
+                margin-top: 30px; /* reduced to fit on same page */
+                padding-top: 6px;
+                font-size: 10px;
+                color: #777;
+            }
+    </style>
+</head>
+<body>
+
+    <!-- ÜST BİLGİ -->
+    <div class="report-header">
+        <div class="company-block">
+            {{ if logo_base64 }}<img class="logo" src="{{ logo_base64 }}" />{{ end }}
+            <div>
+                <div class="company-name">{{ provider_company_name }}</div>
+                <div class="company-meta">
+                    {{ if provider_address }}{{ provider_address }}<br />{{ end }}
+                    {{ if provider_tax_number }}Vergi No: {{ provider_tax_number }} &nbsp; {{ end }}
+                    {{ if provider_phone }}Tel: {{ provider_phone }} {{ end }}
+                    {{ if provider_email }}&nbsp; E-posta: {{ provider_email }}{{ end }}
+                </div>
+            </div>
+        </div>
+        <div class="report-meta">
+            <div class="title">Dijital Eğitim Raporu</div>
+            <div>Rapor No: {{ report_number }}</div>
+            <div>Tarih: {{ report_date }}</div>
+        </div>
+    </div>
+
+    <!-- DERS / EĞİTİM BİLGİSİ -->
+    <h2 class="section-title">Eğitim Bilgileri</h2>
+    <table class="kv">
+        <tr><td class="label">Eğitim Adı</td><td class="value">{{ course_name }}</td></tr>
+        {{ if course_category }}
+        <tr><td class="label">Kategori</td><td class="value">{{ course_category }}</td></tr>
+        {{ end }}
+        <tr><td class="label">Süre</td><td class="value">{{ duration_hours }} saat</td></tr>
+        {{ if start_date }}
+        <tr><td class="label">Başlangıç Tarihi</td><td class="value">{{ start_date }}</td></tr>
+        {{ end }}
+        {{ if end_date }}
+        <tr><td class="label">Bitiş Tarihi</td><td class="value">{{ end_date }}</td></tr>
+        {{ end }}
+        {{ if location }}
+        <tr><td class="label">Yer / Format</td><td class="value">{{ location }}</td></tr>
+        {{ end }}
+    </table>
+
+    <!-- EĞİTMEN BİLGİSİ -->
+    <h2 class="section-title">Eğitmen</h2>
+    <table class="kv">
+        <tr><td class="label">Ad Soyad</td><td class="value">{{ instructor_name }}</td></tr>
+        {{ if instructor_title }}
+        <tr><td class="label">Unvan</td><td class="value">{{ instructor_title }}</td></tr>
+        {{ end }}
+        {{ if instructor_bio }}
+        <tr><td class="label">Hakkında</td><td class="value">{{ instructor_bio }}</td></tr>
+        {{ end }}
+    </table>
+
+    <!-- EĞİTİM İÇERİĞİ / MÜFREDAT -->
+    {{ if content_topics.size > 0 }}
+    <h2 class="section-title">Eğitim İçeriği</h2>
+    <ul class="topic-list">
+        {{ for topic in content_topics }}
+        <li>
+            <span class="idx">{{ topic.index }}</span>
+            <div class="topic-title">{{ topic.title }}</div>
+            {{ if topic.description }}<div class="topic-desc">{{ topic.description }}</div>{{ end }}
+        </li>
+        {{ end }}
+    </ul>
+    {{ end }}
+
+    <!-- ÜCRET -->
+    <h2 class="section-title">Ücretlendirme</h2>
+    <table class="pricing">
+        <tr>
+            <th>Açıklama</th>
+            <th style="text-align:right;">Tutar</th>
+        </tr>
+        <tr>
+            <td>Eğitim Ücreti</td>
+            <td class="num">{{ price }} {{ currency }}</td>
+        </tr>
+        {{ if vat_amount }}
+        <tr>
+            <td>KDV ({{ vat_rate }}%)</td>
+            <td class="num">{{ vat_amount }} {{ currency }}</td>
+        </tr>
+        {{ end }}
+        <tr class="total">
+            <td>Genel Toplam</td>
+            <td class="num">{{ total_amount }} {{ currency }}</td>
+        </tr>
+    </table>
+
+    <!-- EĞİTİMİ VEREN / SATIN ALAN -->
+    <h2 class="section-title">Taraflar</h2>
+    <div class="two-col">
+        <div class="col">
+            <div class="info-box">
+                <div class="box-title">Eğitimi Veren</div>
+                <p><strong>{{ provider_company_name }}</strong></p>
+                {{ if provider_address }}<p>{{ provider_address }}</p>{{ end }}
+                {{ if provider_tax_number }}<p>Vergi No: {{ provider_tax_number }}</p>{{ end }}
+                {{ if provider_phone }}<p>Tel: {{ provider_phone }}</p>{{ end }}
+                {{ if provider_email }}<p>E-posta: {{ provider_email }}</p>{{ end }}
+            </div>
+        </div>
+        <div class="col">
+            <div class="info-box">
+                <div class="box-title">Satın Alan / Katılımcı</div>
+                <p><strong>{{ buyer_name }}</strong></p>
+                {{ if buyer_company }}<p>{{ buyer_company }}</p>{{ end }}
+                {{ if buyer_email }}<p>E-posta: {{ buyer_email }}</p>{{ end }}
+                {{ if buyer_phone }}<p>Tel: {{ buyer_phone }}</p>{{ end }}
+            </div>
+        </div>
+    </div>
+
+    <!-- İMZA ALANI -->
+    <div class="signature-area">
+        <div class="sig-box">
+            <div class="sig-line">Eğitimi Veren Yetkilisi</div>
+        </div>
+        <div class="sig-box">
+            <div class="sig-line">Katılımcı / Satın Alan</div>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,333 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <title>Eğitim Satın Alma Raporu</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f4f6fa;
+            margin: 0;
+            padding: 40px 20px;
+            color: #222;
+        }
+
+        .card {
+            max-width: 640px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            padding: 30px 34px;
+        }
+
+        h1 {
+            font-size: 20px;
+            color: #1a3c6e;
+            margin-top: 0;
+        }
+
+        p.desc {
+            color: #666;
+            font-size: 13px;
+            margin-bottom: 26px;
+        }
+
+        fieldset {
+            border: 1px solid #e2e6ee;
+            border-radius: 6px;
+            margin-bottom: 16px;
+            padding: 14px 16px 6px 16px;
+        }
+
+        legend {
+            font-size: 12px;
+            font-weight: 700;
+            color: #1a3c6e;
+            padding: 0 6px;
+        }
+
+        label {
+            display: block;
+            font-size: 11px;
+            color: #666;
+            margin: 8px 0 3px 0;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 7px 9px;
+            border: 1px solid #ccd3e0;
+            border-radius: 4px;
+            font-size: 12px;
+            font-family: inherit;
+        }
+
+        .row {
+            display: flex;
+            gap: 12px;
+        }
+
+            .row > div {
+                flex: 1;
+            }
+
+        button.download-btn {
+            width: 100%;
+            margin-top: 22px;
+            background: #1a3c6e;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 14px 18px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+
+            button.download-btn:hover {
+                background: #14315a;
+            }
+
+            button.download-btn:disabled {
+                background: #99a6bf;
+                cursor: not-allowed;
+            }
+
+        #status {
+            margin-top: 12px;
+            font-size: 12px;
+            text-align: center;
+        }
+
+            #status.error {
+                color: #c0392b;
+            }
+
+            #status.success {
+                color: #1a7a3a;
+            }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>Eğitim Satın Alma Raporu</h1>
+        <p class="desc">
+            Aşağıdaki bilgileri doldurup butona bastığınızda, bu eğitim satın
+            alma işlemine ait PDF raporu otomatik olarak oluşturulup
+            bilgisayarınıza indirilecektir.
+        </p>
+
+        <form id="reportForm">
+            <fieldset>
+                <legend>Eğitim Bilgileri</legend>
+                <label>Eğitim Adı *</label>
+                <input type="text" id="courseName" required value="İleri Seviye C# ve .NET 9" />
+                <div class="row">
+                    <div>
+                        <label>Kategori</label>
+                        <input type="text" id="courseCategory" value="Yazılım Geliştirme" />
+                    </div>
+                    <div>
+                        <label>Süre (saat)</label>
+                        <input type="number" id="durationHours" value="24" min="0" step="0.5" />
+                    </div>
+                </div>
+                <div class="row">
+                    <div>
+                        <label>Başlangıç Tarihi</label>
+                        <input type="date" id="startDate" />
+                    </div>
+                    <div>
+                        <label>Bitiş Tarihi</label>
+                        <input type="date" id="endDate" />
+                    </div>
+                </div>
+                <label>Yer / Format</label>
+                <input type="text" id="location" value="Online (MS Teams)" />
+            </fieldset>
+
+            <fieldset>
+                <legend>Eğitmen</legend>
+                <div class="row">
+                    <div>
+                        <label>Ad Soyad</label>
+                        <input type="text" id="instructorName" value="Ahmet Yılmaz" />
+                    </div>
+                    <div>
+                        <label>Unvan</label>
+                        <input type="text" id="instructorTitle" value="Kıdemli Yazılım Eğitmeni" />
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Ücret</legend>
+                <div class="row">
+                    <div>
+                        <label>Ücret</label>
+                        <input type="number" id="price" value="5000" min="0" step="0.01" />
+                    </div>
+                    <div>
+                        <label>KDV Oranı (%)</label>
+                        <input type="number" id="vatRate" value="20" min="0" step="0.1" />
+                    </div>
+                    <div>
+                        <label>Para Birimi</label>
+                        <input type="text" id="currency" value="TRY" />
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Eğitimi Veren Şirket</legend>
+                <label>Şirket Adı</label>
+                <input type="text" id="providerCompanyName" value="Örnek Eğitim A.Ş." />
+                <label>Adres</label>
+                <input type="text" id="providerAddress" value="Maslak Mah. Teknoloji Cad. No:1, İstanbul" />
+                <div class="row">
+                    <div>
+                        <label>Vergi No</label>
+                        <input type="text" id="providerTaxNumber" value="1234567890" />
+                    </div>
+                    <div>
+                        <label>Telefon</label>
+                        <input type="text" id="providerPhone" value="0212 000 00 00" />
+                    </div>
+                </div>
+                <label>E-posta</label>
+                <input type="email" id="providerEmail" value="egitim@ornek.com.tr" />
+            </fieldset>
+
+            <fieldset>
+                <legend>Satın Alan / Katılımcı</legend>
+                <label>Ad Soyad *</label>
+                <input type="text" id="buyerName" required value="Mehmet Demir" />
+                <label>Şirket</label>
+                <input type="text" id="buyerCompany" value="ABC Teknoloji Ltd. Şti." />
+                <div class="row">
+                    <div>
+                        <label>E-posta</label>
+                        <input type="email" id="buyerEmail" value="mehmet.demir@abc.com" />
+                    </div>
+                    <div>
+                        <label>Telefon</label>
+                        <input type="text" id="buyerPhone" value="0532 000 00 00" />
+                    </div>
+                </div>
+            </fieldset>
+
+            <button type="submit" class="download-btn" id="downloadBtn">
+                📄 Eğitim Satın Alma Raporu
+            </button>
+            <div id="status"></div>
+        </form>
+    </div>
+
+    <script>
+  const form = document.getElementById('reportForm');
+  const btn = document.getElementById('downloadBtn');
+  const statusEl = document.getElementById('status');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    statusEl.textContent = '';
+    statusEl.className = '';
+    btn.disabled = true;
+    btn.textContent = '⏳ Rapor oluşturuluyor...';
+
+    const val = (id) => document.getElementById(id).value;
+    const num = (id) => {
+      const v = document.getElementById(id).value;
+      return v === '' ? null : Number(v);
+    };
+    const dateOrNull = (id) => {
+      const v = document.getElementById(id).value;
+      return v ? new Date(v).toISOString() : null;
+    };
+
+    const payload = {
+      reportNumber: 'EGT-' + new Date().getFullYear() + '-' + Math.floor(Math.random() * 9000 + 1000),
+      reportDate: new Date().toISOString(),
+
+      courseName: val('courseName'),
+      courseCategory: val('courseCategory'),
+      durationHours: num('durationHours') ?? 0,
+      startDate: dateOrNull('startDate'),
+      endDate: dateOrNull('endDate'),
+      location: val('location'),
+
+      instructorName: val('instructorName'),
+      instructorTitle: val('instructorTitle'),
+      instructorBio: null,
+
+      contentTopics: [],
+
+      price: num('price') ?? 0,
+      vatRate: num('vatRate'),
+      currency: val('currency') || 'TRY',
+
+      providerCompanyName: val('providerCompanyName'),
+      providerAddress: val('providerAddress'),
+      providerTaxNumber: val('providerTaxNumber'),
+      providerPhone: val('providerPhone'),
+      providerEmail: val('providerEmail'),
+      logoBase64: null,
+
+      buyerName: val('buyerName'),
+      buyerCompany: val('buyerCompany'),
+      buyerEmail: val('buyerEmail'),
+      buyerPhone: val('buyerPhone')
+    };
+
+    try {
+      const response = await fetch('/api/pdf/egitim-raporu', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      if (!response.ok) {
+        const errText = await response.text();
+        throw new Error(errText || ('Sunucu hatası: ' + response.status));
+      }
+
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+
+      // Dosya adını sunucudan gelen header'dan almaya çalış
+      let fileName = 'Egitim_Satin_Alma_Raporu.pdf';
+      const disposition = response.headers.get('Content-Disposition');
+      if (disposition) {
+        const match = disposition.match(/filename="?([^"]+)"?/);
+        if (match && match[1]) fileName = match[1];
+      }
+
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      window.URL.revokeObjectURL(url);
+
+      statusEl.textContent = '✅ Rapor indirildi.';
+      statusEl.className = 'success';
+    } catch (err) {
+      statusEl.textContent = '❌ Hata: ' + err.message;
+      statusEl.className = 'error';
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '📄 Eğitim Satın Alma Raporu';
+    }
+  });
+    </script>
+
+</body>
+</html>
